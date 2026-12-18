@@ -27,13 +27,6 @@ class _SignupScreenState extends State<SignupScreen> with BusyMixin {
     super.dispose();
   }
 
-  Future<void> _signUp() async {
-    if (!_form.currentState!.validate()) return;
-    if (!_agreed) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
-          content: Text('Please accept the Privacy Policy to continue.')));
-      return;
-    }
     final ok = await runBusy(
         () => AuthService.signUp(_name.text, _email.text, _password.text));
     if (ok && mounted) Navigator.of(context).popUntil((r) => r.isFirst);

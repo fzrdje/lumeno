@@ -2,16 +2,6 @@
 
 A personal app for growth and self check, built with flutter and firebase
 
-## Setup
-
-1. Create your own Firebase project and run `flutterfire configure`
-   (this creates `lib/firebase_options.dart`).
-2. Enable Email/Password and Google sign-in, and create a Firestore database.
-3. Add the fonts to `assets/fonts/`:
-   - Aurora.ttf
-   - ComicHelvetic_Light.otf, ComicHelvetic_Medium.otf, ComicHelvetic_Heavy.otf
-4. Run `flutter pub get` and `flutter run`.
-
 ## Getting Started
 
 This project is a starting point for a Flutter application.
