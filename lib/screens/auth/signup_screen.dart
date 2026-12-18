@@ -17,7 +17,6 @@ class _SignupScreenState extends State<SignupScreen> with BusyMixin {
   final _password = TextEditingController();
   final _confirm = TextEditingController();
   bool _obscure = true;
-  bool _agreed = false;
 
   @override
   void dispose() {
@@ -27,6 +26,8 @@ class _SignupScreenState extends State<SignupScreen> with BusyMixin {
     super.dispose();
   }
 
+  Future<void> _signUp() async {
+    if (!_form.currentState!.validate()) return;
     final ok = await runBusy(
         () => AuthService.signUp(_name.text, _email.text, _password.text));
     if (ok && mounted) Navigator.of(context).popUntil((r) => r.isFirst);
@@ -92,15 +93,7 @@ class _SignupScreenState extends State<SignupScreen> with BusyMixin {
                   labelText: 'Confirm password', prefixIcon: Icon(Icons.lock_outline)),
               validator: (v) => v != _password.text ? "Passwords don't match" : null,
             ),
-            const SizedBox(height: 8),
-            CheckboxListTile(
-              contentPadding: EdgeInsets.zero,
-              controlAffinity: ListTileControlAffinity.leading,
-              value: _agreed,
-              onChanged: (v) => setState(() => _agreed = v ?? false),
-              title: const Text('I agree to the Privacy Policy and Terms'),
-            ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 16),
             BusyButton(label: 'Create account', busy: busy, onPressed: _signUp),
             const SizedBox(height: 16),
             const OrDivider(),
